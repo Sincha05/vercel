@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation System</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            background:white;
+            padding:20px;
+            width:400px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:5px 0;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        #result{
+            margin-top:20px;
+            text-align:center;
+            font-size:20px;
+            font-weight:bold;
+            color:green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Crop Recommendation</h2>
+
+    <input type="number" id="n" placeholder="Nitrogen">
+    <input type="number" id="p" placeholder="Phosphorus">
+    <input type="number" id="k" placeholder="Potassium">
+    <input type="number" id="temp" placeholder="Temperature">
+    <input type="number" id="humidity" placeholder="Humidity">
+    <input type="number" id="ph" placeholder="pH">
+    <input type="number" id="rainfall" placeholder="Rainfall">
+
+    <button onclick="predictCrop()">Predict Crop</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function predictCrop(){
+
+    let n = Number(document.getElementById("n").value);
+    let p = Number(document.getElementById("p").value);
+    let k = Number(document.getElementById("k").value);
+    let temp = Number(document.getElementById("temp").value);
+    let humidity = Number(document.getElementById("humidity").value);
+    let ph = Number(document.getElementById("ph").value);
+    let rainfall = Number(document.getElementById("rainfall").value);
+
+    let crop = "";
+
+    if(rainfall > 200 && humidity > 70){
+        crop = "Rice";
+    }
+    else if(temp > 25 && ph > 6){
+        crop = "Maize";
+    }
+    else if(n > 80){
+        crop = "Cotton";
+    }
+    else if(k > 70){
+        crop = "Sugarcane";
+    }
+    else if(temp < 20){
+        crop = "Wheat";
+    }
+    else{
+        const crops = [
+            "Rice",
+            "Maize",
+            "Wheat",
+            "Cotton",
+            "Sugarcane",
+            "Barley",
+            "Millet"
+        ];
+
+        crop = crops[Math.floor(Math.random() * crops.length)];
+    }
+
+    document.getElementById("result").innerHTML =
+        "Recommended Crop: " + crop;
+}
+</script>
+
+</body>
+</html>
